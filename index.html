@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepWave Logistics Company</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{
+  --navy:#0A1628;--deep:#0D1F3C;--ocean:#0E3A6E;
+  --wave:#1565C0;--crest:#2196F3;--foam:#64B5F6;
+  --white:#F0F6FF;--muted:#8BA6C8;--accent:#00E5FF;
+  --success:#00C853;--warning:#FFB300;--danger:#EF5350;
+  --border:rgba(100,181,246,0.15);--card:rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
+.pg{display:none}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;color:var(--white);cursor:pointer;text-decoration:none}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--wave),var(--accent));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-r{display:flex;gap:.75rem;align-items:center}
+
+/* BUTTONS */
+.btn{padding:.5rem 1.2rem;border-radius:6px;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;border:none}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--white);border-color:var(--foam)}
+.btn-blue{background:linear-gradient(135deg,var(--wave),var(--crest));color:#fff}
+.btn-blue:hover{box-shadow:0 4px 20px rgba(33,150,243,.4);transform:translateY(-1px)}
+.btn-cyan{background:var(--accent);color:#0A1628;font-weight:700}
+.btn-cyan:hover{box-shadow:0 4px 20px rgba(0,229,255,.4);transform:translateY(-1px)}
+.btn-red{background:rgba(239,83,80,.12);color:#ef9a9a;border:1px solid rgba(239,83,80,.25)}
+.btn-red:hover{background:rgba(239,83,80,.22)}
+.btn-w{width:100%;justify-content:center;padding:.875rem}
+
+/* HERO */
+.hero{padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(21,101,192,.3),transparent 70%);pointer-events:none}
+.badge-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.25);border-radius:100px;padding:4px 14px;font-size:.75rem;font-weight:600;color:var(--accent);letter-spacing:.05em;text-transform:uppercase;margin-bottom:1.5rem}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:1.25rem}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--crest),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{color:var(--muted);font-size:1rem;max-width:540px;margin:0 auto 2.5rem}
+
+/* TRACK BOX */
+.tbox{background:var(--deep);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:680px;margin:0 auto 3rem}
+.tbox h2{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:600;margin-bottom:1rem}
+.trow{display:flex;gap:.75rem}
+.tinput{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;color:var(--white);font-family:'JetBrains Mono',monospace;font-size:.9rem;outline:none;transition:border-color .2s}
+.tinput::placeholder{color:var(--muted)}
+.tinput:focus{border-color:var(--crest)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;max-width:900px;margin:0 auto 4rem}
+.stat{background:var(--deep);padding:1.5rem;text-align:center}
+.sv{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;line-height:1;margin-bottom:.25rem}
+.sv em{font-style:normal;color:var(--accent)}
+.sl{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+/* SECTIONS */
+.sec{padding:4rem 2rem;max-width:1080px;margin:0 auto}
+.eye{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem}
+.stitle{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;line-height:1.2;margin-bottom:1rem}
+.ssub{color:var(--muted);max-width:500px;margin-bottom:2.5rem}
+
+/* SERVICES */
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.75rem;transition:border-color .2s,transform .2s}
+.scard:hover{border-color:rgba(100,181,246,.4);transform:translateY(-3px)}
+.sicon{width:46px;height:46px;background:linear-gradient(135deg,var(--ocean),var(--wave));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:1rem}
+.scard h3{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:600;margin-bottom:.4rem}
+.scard p{color:var(--muted);font-size:.85rem}
+
+/* TRACKING RESULT */
+#tresult{display:none;background:var(--deep);border:1px solid var(--border);border-radius:16px;padding:2rem;max-width:780px;margin:0 auto 3rem}
+.rhead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.75rem;flex-wrap:wrap;gap:1rem}
+.rtn{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);margin-bottom:4px}
+.rtitle{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700}
+.rbadge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;font-size:.78rem;font-weight:600}
+.rdot{width:7px;height:7px;border-radius:50%}
+.s-transit{background:rgba(33,150,243,.15);color:var(--crest)}.s-transit .rdot{background:var(--crest);animation:pulse 1.5s infinite}
+.s-delivered{background:rgba(0,200,83,.12);color:var(--success)}.s-delivered .rdot{background:var(--success)}
+.s-pending{background:rgba(255,179,0,.12);color:var(--warning)}.s-pending .rdot{background:var(--warning)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.75rem}
+.pcell{background:rgba(255,255,255,.03);padding:1rem 1.2rem}
+.plbl{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.pval{font-size:.88rem;font-weight:600}
+.tl{position:relative;padding-left:1.5rem}
+.tl::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--border)}
+.tlrow{position:relative;padding:0 0 1.5rem 1.5rem}
+.tlrow:last-child{padding-bottom:0}
+.tldot{position:absolute;left:-1.5rem;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--wave);background:var(--navy)}
+.tldot.done{background:var(--success);border-color:var(--success)}
+.tldot.active{background:var(--crest);border-color:var(--crest);box-shadow:0 0 0 3px rgba(33,150,243,.25)}
+.tltime{font-size:.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-bottom:2px}
+.tlevt{font-size:.88rem;font-weight:500}
+.tlloc{font-size:.76rem;color:var(--muted);margin-top:2px}
+
+/* HOW / COVERAGE */
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.hstep{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.hnum{font-family:'Space Grotesk',sans-serif;font-size:2.8rem;font-weight:700;color:rgba(33,150,243,.12);line-height:1;margin-bottom:.75rem}
+.hstep h4{font-size:.93rem;font-weight:600;margin-bottom:.4rem}
+.hstep p{font-size:.82rem;color:var(--muted)}
+.covbox{background:var(--deep);border:1px solid var(--border);border-radius:16px;padding:2rem}
+.covgrid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.clist{display:flex;flex-direction:column;gap:.55rem}
+.crow{display:flex;align-items:center;gap:.75rem;padding:.55rem .85rem;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;font-size:.85rem}
+.crow .hubs{margin-left:auto;font-size:.73rem;color:var(--muted)}
+
+/* CONTACT / FOOTER */
+.cbar{background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:2.5rem 2rem}
+.cinner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem}
+.cinfo h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.4rem}
+.cinfo p{color:var(--muted);font-size:.85rem}
+.cdets{display:flex;flex-direction:column;gap:.35rem}
+.citem{font-size:.85rem;color:var(--muted)}
+.citem a{color:var(--foam);text-decoration:none}
+footer{padding:2rem;border-top:1px solid var(--border)}
+.finner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.flinks{display:flex;gap:1.5rem;list-style:none}
+.flinks a{font-size:.78rem;color:var(--muted);text-decoration:none}
+.fcopy{font-size:.76rem;color:var(--muted)}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--deep);border:1px solid var(--border);border-radius:16px;padding:2rem;width:100%;max-height:90vh;overflow-y:auto}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}
+.mtitle{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700}
+.mx{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;padding:0 4px;line-height:1}
+.mx:hover{color:var(--white)}
+
+/* FORMS */
+.fg{margin-bottom:1rem}
+.fl{display:block;font-size:.76rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.4rem}
+.fi,.fs,.ft{width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:.7rem .9rem;color:var(--white);font-family:'Inter',sans-serif;font-size:.875rem;outline:none;transition:border-color .2s}
+.fi:focus,.fs:focus,.ft:focus{border-color:var(--crest)}
+.fs option{background:var(--deep)}
+.ft{resize:vertical;min-height:72px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+/* ALERTS */
+.aerr{background:rgba(239,83,80,.1);border:1px solid rgba(239,83,80,.3);color:#ef9a9a;padding:.75rem 1rem;border-radius:8px;font-size:.84rem;margin-top:.75rem;display:none}
+.aok{background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.3);color:#69f0ae;padding:.75rem 1rem;border-radius:8px;font-size:.84rem;margin-top:.75rem;display:none}
+.ainfo{background:rgba(33,150,243,.1);border:1px solid rgba(33,150,243,.3);color:var(--foam);padding:.75rem 1rem;border-radius:8px;font-size:.84rem}
+.spin{width:30px;height:30px;margin:.75rem auto;border:3px solid var(--border);border-top-color:var(--crest);border-radius:50%;animation:rot .7s linear infinite;display:none}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* ADMIN LOGIN PAGE */
+.admin-login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--navy);position:relative}
+.admin-login-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(21,101,192,.25),transparent 70%);pointer-events:none}
+.admin-login-box{background:var(--deep);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;max-width:400px;position:relative}
+.admin-login-box .logo{justify-content:center;margin-bottom:1.75rem}
+.admin-login-title{font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:700;text-align:center;margin-bottom:.35rem}
+.admin-login-sub{font-size:.82rem;color:var(--muted);text-align:center;margin-bottom:1.75rem}
+
+/* ADMIN DASHBOARD */
+.admin-topbar{background:var(--deep);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:50}
+.admin-brand{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:10px}
+.admin-badge{font-size:.66rem;font-weight:700;background:rgba(0,229,255,.15);border:1px solid rgba(0,229,255,.3);color:var(--accent);border-radius:100px;padding:2px 10px;text-transform:uppercase;letter-spacing:.07em}
+.admin-body{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 64px)}
+.admin-sidebar{background:rgba(0,0,0,.2);border-right:1px solid var(--border);padding:1.5rem 0}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:.75rem 1.5rem;font-size:.875rem;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;border-left:3px solid transparent}
+.sidebar-item:hover{color:var(--white);background:rgba(255,255,255,.04)}
+.sidebar-item.on{color:var(--white);background:rgba(33,150,243,.08);border-left-color:var(--crest)}
+.sidebar-icon{font-size:1.1rem;width:22px;text-align:center}
+.admin-content{padding:2rem;overflow-y:auto}
+.admin-panel{display:none}
+.admin-panel.on{display:block}
+.panel-title{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:.4rem}
+.panel-sub{font-size:.85rem;color:var(--muted);margin-bottom:2rem}
+
+/* ADMIN CARDS */
+.acards{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem}
+.acard{background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.acard-lbl{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem}
+.acard-val{font-family:'Space Grotesk',sans-serif;font-size:1.75rem;font-weight:700}
+
+/* SHIPMENT TABLE */
+.ship-table-wrap{background:var(--deep);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.ship-table-hdr{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--border)}
+.ship-table-hdr h3{font-family:'Space Grotesk',sans-serif;font-size:.95rem;font-weight:700}
+table{width:100%;border-collapse:collapse}
+th{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding:.65rem 1.25rem;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.85rem 1.25rem;font-size:.875rem;border-bottom:1px solid rgba(100,181,246,.07);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+.tn-code{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--foam)}
+.bdg{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:.7rem;font-weight:600;white-space:nowrap}
+.b-pending{background:rgba(255,179,0,.12);color:var(--warning)}
+.b-transit{background:rgba(33,150,243,.15);color:var(--crest)}
+.b-outfor{background:rgba(0,229,255,.12);color:var(--accent)}
+.b-arrival{background:rgba(156,39,176,.15);color:#ce93d8}
+.b-delivered{background:rgba(0,200,83,.12);color:var(--success)}
+.empty-row td{text-align:center;padding:2.5rem;color:var(--muted);font-size:.85rem}
+
+/* STATUS CONTROL PANEL */
+.ctl-box{background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem}
+.ctl-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.status-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-bottom:1rem}
+.sbtn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:.85rem .5rem;background:rgba(255,255,255,.04);border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.sbtn:hover{border-color:rgba(100,181,246,.4);background:rgba(255,255,255,.07)}
+.sbtn.on{border-color:var(--crest);background:rgba(33,150,243,.12)}
+.sbtn.on .sbtn-lbl{color:var(--white)}
+.sbtn-icon{font-size:1.4rem;line-height:1}
+.sbtn-lbl{font-size:.65rem;font-weight:600;color:var(--muted);text-align:center;line-height:1.3}
+
+/* PROGRESS BAR */
+.prog-wrap{background:rgba(255,255,255,.06);border-radius:100px;height:8px;margin-bottom:.5rem;overflow:hidden}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--wave),var(--accent));border-radius:100px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.prog-label{font-size:.8rem;font-weight:600;color:var(--accent);text-align:center;margin-bottom:1.25rem}
+
+/* STEP ICONS */
+.steps-row{display:flex;justify-content:space-between;gap:.25rem;margin-bottom:.5rem}
+.step-item{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;opacity:.25;transition:opacity .4s,transform .35s}
+.step-item.done{opacity:.65}
+.step-item.active{opacity:1;transform:scale(1.1)}
+.step-icon{font-size:1.2rem;line-height:1}
+.step-lbl{font-size:.58rem;font-weight:600;color:var(--muted);text-align:center;line-height:1.3;white-space:nowrap}
+.step-item.active .step-lbl{color:var(--accent)}
+.step-item.done .step-lbl{color:var(--success)}
+
+/* DELIVERED BANNER */
+.delivered-banner{background:rgba(0,200,83,.1);border:1px solid rgba(0,200,83,.3);border-radius:10px;padding:1.25rem;text-align:center;margin-top:.75rem}
+.delivered-banner .di{font-size:2rem;margin-bottom:.4rem}
+.delivered-banner h4{font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--success);margin-bottom:.3rem}
+.delivered-banner p{font-size:.8rem;color:var(--muted)}
+
+/* EDIT MODAL inside admin */
+.edit-section{padding:1rem 0;border-top:1px solid var(--border);margin-top:1rem}
+.edit-section:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.edit-section-title{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+
+@media(max-width:900px){
+  .admin-body{grid-template-columns:1fr}
+  .admin-sidebar{display:flex;overflow-x:auto;padding:.5rem;border-right:none;border-bottom:1px solid var(--border)}
+  .sidebar-item{border-left:none;border-bottom:3px solid transparent;white-space:nowrap;padding:.5rem 1rem}
+  .sidebar-item.on{border-bottom-color:var(--crest);border-left:none}
+  .status-grid{grid-template-columns:repeat(3,1fr)}
+  .acards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .sgrid,.hgrid,.covgrid{grid-template-columns:1fr}
+  .stats,.pgrid{grid-template-columns:1fr 1fr}
+  .trow,.fr{flex-direction:column;display:flex}
+  .status-grid{grid-template-columns:repeat(2,1fr)}
+  .acards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE: PUBLIC SITE (customers see this)
+═══════════════════════════════════════════ -->
+<div id="pg-home" class="pg">
+
+<nav>
+  <div class="logo" onclick="window.scrollTo(0,0)">
+    <div class="logo-icon">🌊</div>
+    <span>DeepWave <span style="color:var(--muted);font-weight:400">Logistics</span></span>
+  </div>
+  <div class="nav-r">
+    <a href="#services" style="color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500">Services</a>
+    <a href="#contact" style="color:var(--muted);text-decoration:none;font-size:.875rem;font-weight:500">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="badge-pill">🌏 Asia-Pacific's Premier Logistics Partner</div>
+  <h1>Moving What Matters,<br><em>Across the Depths of Asia</em></h1>
+  <p class="sub">Fast, reliable freight and courier services across 12 Asian markets. Real-time tracking from pickup to delivery.</p>
+  <div class="tbox">
+    <h2>📡 Track Your Shipment</h2>
+    <div class="trow">
+      <input class="tinput" id="track-in" type="text" placeholder="Enter tracking number  e.g. DWL-2026-SG-00483" maxlength="30" onkeydown="if(event.key==='Enter')doTrack()">
+      <button class="btn btn-cyan" onclick="doTrack()">Track</button>
+    </div>
+    <div id="t-err" class="aerr" style="margin-top:.75rem"></div>
+    <div id="t-spin" class="spin"></div>
+  </div>
+</div>
+
+<!-- TRACKING RESULT -->
+<div id="tresult">
+  <div class="rhead">
+    <div>
+      <div class="rtn" id="r-tn"></div>
+      <div class="rtitle" id="r-sum"></div>
+    </div>
+    <div class="rbadge" id="r-badge"><div class="rdot"></div><span id="r-stxt"></span></div>
+  </div>
+  <div class="pgrid">
+    <div class="pcell"><div class="plbl">From</div><div class="pval" id="r-org"></div></div>
+    <div class="pcell"><div class="plbl">To</div><div class="pval" id="r-dst"></div></div>
+    <div class="pcell"><div class="plbl">Est. Delivery</div><div class="pval" id="r-eta"></div></div>
+    <div class="pcell"><div class="plbl">Service</div><div class="pval" id="r-svc"></div></div>
+  </div>
+
+  <!-- Journey progress (read-only for customers) -->
+  <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.75rem">
+    <div class="prog-wrap"><div class="prog-bar" id="r-prog" style="width:0%"></div></div>
+    <div class="prog-label" id="r-prog-label"></div>
+    <div class="steps-row">
+      <div class="step-item" id="rs0"><div class="step-icon">📋</div><div class="step-lbl">Booked</div></div>
+      <div class="step-item" id="rs1"><div class="step-icon">📦</div><div class="step-lbl">Picked Up</div></div>
+      <div class="step-item" id="rs2"><div class="step-icon">✈️</div><div class="step-lbl">In Transit</div></div>
+      <div class="step-item" id="rs3"><div class="step-icon">🚚</div><div class="step-lbl">Out for Delivery</div></div>
+      <div class="step-item" id="rs4"><div class="step-icon">🏠</div><div class="step-lbl">Arrived / Delivered</div></div>
+    </div>
+  </div>
+
+  <div class="tl" id="r-tl"></div>
+</div>
+
+<!-- STATS -->
+<div style="padding:0 2rem">
+  <div class="stats">
+    <div class="stat"><div class="sv">2.4<em>M+</em></div><div class="sl">Parcels Delivered</div></div>
+    <div class="stat"><div class="sv">12</div><div class="sl">Asian Countries</div></div>
+    <div class="stat"><div class="sv">99<em>%</em></div><div class="sl">On-Time Rate</div></div>
+    <div class="stat"><div class="sv">24<em>/7</em></div><div class="sl">Live Support</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec" id="services">
+  <div class="eye">What We Offer</div>
+  <div class="stitle">Logistics Built for Every Scale</div>
+  <p class="ssub">From same-day city deliveries to transoceanic freight — DeepWave handles it all.</p>
+  <div class="sgrid">
+    <div class="scard"><div class="sicon">⚡</div><h3>Express Courier</h3><p>Same-day and next-day delivery within metro areas across Singapore, Tokyo, Seoul, and Shanghai.</p></div>
+    <div class="scard"><div class="sicon">✈️</div><h3>Air Freight</h3><p>Priority air cargo connecting major Asian hubs with guaranteed transit windows.</p></div>
+    <div class="scard"><div class="sicon">🚢</div><h3>Sea Freight</h3><p>FCL and LCL ocean freight with competitive rates across 18 ports.</p></div>
+    <div class="scard"><div class="sicon">🏭</div><h3>Warehousing</h3><p>Bonded and commercial warehousing in Singapore, Hong Kong, and Kuala Lumpur.</p></div>
+    <div class="scard"><div class="sicon">📦</div><h3>E-Commerce Fulfillment</h3><p>End-to-end fulfillment — storage, pick & pack, returns management.</p></div>
+    <div class="scard"><div class="sicon">🔒</div><h3>Secure Cargo</h3><p>Specialized handling for electronics, pharmaceuticals, and high-value merchandise.</p></div>
+  </div>
+</div>
+
+<!-- COVERAGE -->
+<div class="sec" id="coverage">
+  <div class="eye">Our Network</div>
+  <div class="stitle">Coverage Across Asia-Pacific</div>
+  <p class="ssub">Headquartered in Singapore, with hubs strategically positioned across the region.</p>
+  <div class="covbox">
+    <div class="covgrid">
+      <div class="clist">
+        <div class="crow"><span>🇸🇬</span><strong>Singapore</strong><span class="hubs">HQ · 3 hubs</span></div>
+        <div class="crow"><span>🇯🇵</span><strong>Japan</strong><span class="hubs">Tokyo, Osaka · 5 hubs</span></div>
+        <div class="crow"><span>🇰🇷</span><strong>South Korea</strong><span class="hubs">Seoul, Busan · 4 hubs</span></div>
+        <div class="crow"><span>🇨🇳</span><strong>China</strong><span class="hubs">Shanghai, Shenzhen · 9 hubs</span></div>
+        <div class="crow"><span>🇲🇾</span><strong>Malaysia</strong><span class="hubs">KL, Penang · 4 hubs</span></div>
+        <div class="crow"><span>🇹🇭</span><strong>Thailand</strong><span class="hubs">Bangkok, Chiang Mai · 3 hubs</span></div>
+        <div class="crow"><span>🇻🇳</span><strong>Vietnam</strong><span class="hubs">Ho Chi Minh, Hanoi · 3 hubs</span></div>
+        <div class="crow"><span>🇮🇩</span><strong>Indonesia</strong><span class="hubs">Jakarta, Surabaya · 4 hubs</span></div>
+        <div class="crow"><span>🇵🇭</span><strong>Philippines</strong><span class="hubs">Manila, Cebu · 3 hubs</span></div>
+        <div class="crow"><span>🇮🇳</span><strong>India</strong><span class="hubs">Mumbai, Delhi, Chennai · 6 hubs</span></div>
+        <div class="crow"><span>🇭🇰</span><strong>Hong Kong</strong><span class="hubs">Regional hub · 2 hubs</span></div>
+        <div class="crow"><span>🇹🇼</span><strong>Taiwan</strong><span class="hubs">Taipei, Kaohsiung · 2 hubs</span></div>
+      </div>
+      <div style="text-align:center">
+        <svg style="width:100%;max-width:420px" viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="380" fill="rgba(10,22,40,.6)" rx="12"/>
+          <line x1="0" y1="95" x2="420" y2="95" stroke="rgba(100,181,246,.06)" stroke-width="1"/>
+          <line x1="0" y1="190" x2="420" y2="190" stroke="rgba(100,181,246,.06)" stroke-width="1"/>
+          <line x1="0" y1="285" x2="420" y2="285" stroke="rgba(100,181,246,.06)" stroke-width="1"/>
+          <line x1="105" y1="0" x2="105" y2="380" stroke="rgba(100,181,246,.06)" stroke-width="1"/>
+          <line x1="210" y1="0" x2="210" y2="380" stroke="rgba(100,181,246,.06)" stroke-width="1"/>
+          <line x1="315" y1="0" x2="315" y2="380" stroke="rgba(100,181,246,.06)" stroke-width="1"/>
+          <path d="M130,40 L200,30 L270,45 L310,80 L320,130 L290,160 L250,155 L220,140 L180,150 L150,130 L120,100 L110,70Z" fill="rgba(21,101,192,.25)" stroke="rgba(33,150,243,.3)" stroke-width="1"/>
+          <ellipse cx="318" cy="90" rx="14" ry="38" transform="rotate(-20,318,90)" fill="rgba(21,101,192,.25)" stroke="rgba(33,150,243,.3)" stroke-width="1"/>
+          <ellipse cx="288" cy="100" rx="10" ry="18" fill="rgba(21,101,192,.25)" stroke="rgba(33,150,243,.3)" stroke-width="1"/>
+          <path d="M140,170 L175,160 L195,185 L185,230 L160,250 L140,235 L125,200Z" fill="rgba(21,101,192,.25)" stroke="rgba(33,150,243,.3)" stroke-width="1"/>
+          <path d="M180,200 L220,195 L250,205 L255,230 L235,245 L210,240 L185,230Z" fill="rgba(21,101,192,.2)" stroke="rgba(33,150,243,.25)" stroke-width="1"/>
+          <ellipse cx="225" cy="270" rx="40" ry="10" fill="rgba(21,101,192,.2)" stroke="rgba(33,150,243,.25)" stroke-width="1"/>
+          <ellipse cx="295" cy="220" rx="10" ry="25" fill="rgba(21,101,192,.2)" stroke="rgba(33,150,243,.25)" stroke-width="1"/>
+          <line x1="226" y1="245" x2="263" y2="163" stroke="rgba(0,229,255,.2)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="263" y1="163" x2="310" y2="75" stroke="rgba(0,229,255,.2)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="263" y1="163" x2="230" y2="110" stroke="rgba(0,229,255,.2)" stroke-width="1" stroke-dasharray="3,3"/>
+          <circle cx="226" cy="245" r="7" fill="#00E5FF" opacity=".9"/><circle cx="226" cy="245" r="14" fill="#00E5FF" opacity=".15"/>
+          <circle cx="318" cy="78" r="5" fill="#2196F3" opacity=".9"/>
+          <circle cx="292" cy="97" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="270" cy="120" r="5" fill="#64B5F6" opacity=".9"/>
+          <circle cx="263" cy="160" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="210" cy="248" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="200" cy="215" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="218" cy="278" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="295" cy="222" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="143" cy="195" r="4" fill="#64B5F6" opacity=".9"/>
+          <circle cx="292" cy="158" r="4" fill="#64B5F6" opacity=".9"/>
+          <text x="233" y="241" font-size="8" fill="#00E5FF" font-family="sans-serif" font-weight="600">SG HQ</text>
+          <text x="323" y="75" font-size="7" fill="rgba(100,181,246,.8)" font-family="sans-serif">TYO</text>
+          <text x="298" y="93" font-size="7" fill="rgba(100,181,246,.8)" font-family="sans-serif">SEL</text>
+          <text x="274" y="117" font-size="7" fill="rgba(100,181,246,.8)" font-family="sans-serif">PVG</text>
+          <text x="267" y="156" font-size="7" fill="rgba(100,181,246,.8)" font-family="sans-serif">HKG</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="sec">
+  <div class="eye">Process</div>
+  <div class="stitle">Ship in Four Simple Steps</div>
+  <p class="ssub">From booking to doorstep — every step tracked, every detail confirmed.</p>
+  <div class="hgrid">
+    <div class="hstep"><div class="hnum">01</div><h4>Book Online</h4><p>Fill in details, select your service level, get an instant quote.</p></div>
+    <div class="hstep"><div class="hnum">02</div><h4>Label & Drop-Off</h4><p>Print your DeepWave label and drop off at 200+ partner locations.</p></div>
+    <div class="hstep"><div class="hnum">03</div><h4>Track in Real-Time</h4><p>Your DWL tracking number updates at every milestone of the journey.</p></div>
+    <div class="hstep"><div class="hnum">04</div><h4>Delivered</h4><p>Photo proof and instant notification on arrival at destination.</p></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="cbar" id="contact">
+  <div class="cinner">
+    <div class="cinfo">
+      <h3>🌊 DeepWave Logistics Company</h3>
+      <p>Asia-Pacific's trusted freight and courier partner since 2008.</p>
+    </div>
+    <div class="cdets">
+      <div class="citem">🏢 18 Marina Bay Financial Centre, Singapore 018983</div>
+      <div class="citem">📧 <a href="mailto:courierlogistics.company@aol.com">courierlogistics.company@aol.com</a></div>
+      <div class="citem">📞 +65 6800 WAVE (9283)</div>
+      <div class="citem">🕐 Mon–Fri 08:00–20:00 SGT · 24/7 Emergency line</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="finner">
+    <div class="logo"><div class="logo-icon">🌊</div><span>DeepWave Logistics</span></div>
+    <ul class="flinks"><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Compliance</a></li></ul>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <div class="fcopy">© 2026 DeepWave Logistics Co. Pte. Ltd. · Singapore</div>
+      <span id="admin-trigger" onclick="adminClickCount()" style="cursor:pointer;font-size:.72rem;color:rgba(100,181,246,0.25);user-select:none" title="">⚙</span>
+    </div>
+  </div>
+</footer>
+</div><!-- /pg-home -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: ADMIN LOGIN
+═══════════════════════════════════════════ -->
+<div id="pg-admin-login" class="pg">
+  <div class="admin-login-wrap">
+    <div class="admin-login-box">
+      <div class="logo" style="justify-content:center;margin-bottom:1.75rem">
+        <div class="logo-icon">🌊</div>
+        <span>DeepWave Logistics</span>
+      </div>
+      <div class="admin-login-title">🔐 Admin Portal</div>
+      <div class="admin-login-sub">Restricted access — DeepWave staff only</div>
+      <div class="fg"><label class="fl">Username</label><input class="fi" id="adm-user" type="text" placeholder="admin"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" id="adm-pwd" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')doAdminLogin()"></div>
+      <button class="btn btn-blue btn-w" style="margin-top:.25rem" onclick="doAdminLogin()">Sign In to Admin Panel</button>
+      <div class="aerr" id="adm-err" style="margin-top:.75rem"></div>
+      <p style="text-align:center;font-size:.72rem;color:var(--muted);margin-top:1.25rem">📧 courierlogistics.company@aol.com</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAGE: ADMIN DASHBOARD
+═══════════════════════════════════════════ -->
+<div id="pg-admin" class="pg">
+  <div class="admin-topbar">
+    <div class="admin-brand">
+      <div class="logo-icon">🌊</div>
+      DeepWave Admin
+      <span class="admin-badge">Admin</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <span style="font-size:.8rem;color:var(--muted)">👤 DeepWave Admin</span>
+      <button class="btn btn-ghost" style="font-size:.8rem;padding:.4rem 1rem" onclick="doAdminLogout()">Sign Out</button>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="sidebar-item on" id="sb-overview" onclick="adminPanel('overview')"><span class="sidebar-icon">📊</span>Overview</div>
+      <div class="sidebar-item" id="sb-shipments" onclick="adminPanel('shipments')"><span class="sidebar-icon">📦</span>All Shipments</div>
+      <div class="sidebar-item" id="sb-new" onclick="adminPanel('new')"><span class="sidebar-icon">➕</span>New Shipment</div>
+      <div class="sidebar-item" id="sb-update" onclick="adminPanel('update')"><span class="sidebar-icon">🔄</span>Update Status</div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="admin-content">
+
+      <!-- OVERVIEW -->
+      <div class="admin-panel on" id="ap-overview">
+        <div class="panel-title">Dashboard Overview</div>
+        <div class="panel-sub">All shipments managed by DeepWave Logistics.</div>
+        <div class="acards">
+          <div class="acard"><div class="acard-lbl">Total Shipments</div><div class="acard-val" id="ac-total" style="color:var(--foam)">0</div></div>
+          <div class="acard"><div class="acard-lbl">In Transit</div><div class="acard-val" id="ac-transit" style="color:var(--crest)">0</div></div>
+          <div class="acard"><div class="acard-lbl">Out for Delivery</div><div class="acard-val" id="ac-out" style="color:var(--accent)">0</div></div>
+          <div class="acard"><div class="acard-lbl">Delivered</div><div class="acard-val" id="ac-del" style="color:var(--success)">0</div></div>
+        </div>
+        <div class="ship-table-wrap">
+          <div class="ship-table-hdr"><h3>Recent Shipments</h3></div>
+          <div style="overflow-x:auto"><div id="tbl-overview"></div></div>
+        </div>
+      </div>
+
+      <!-- ALL SHIPMENTS -->
+      <div class="admin-panel" id="ap-shipments">
+        <div class="panel-title">All Shipments</div>
+        <div class="panel-sub">Full list of every shipment in the system.</div>
+        <div class="ship-table-wrap">
+          <div class="ship-table-hdr">
+            <h3>Shipments</h3>
+            <button class="btn btn-blue" style="font-size:.78rem;padding:.4rem 1rem" onclick="adminPanel('new')">+ New Shipment</button>
+          </div>
+          <div style="overflow-x:auto"><div id="tbl-all"></div></div>
+        </div>
+      </div>
+
+      <!-- NEW SHIPMENT -->
+      <div class="admin-panel" id="ap-new">
+        <div class="panel-title">Create New Shipment</div>
+        <div class="panel-sub">Add a shipment and assign a tracking number.</div>
+        <div style="max-width:680px">
+          <div style="background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.5rem">
+            <div class="fr" style="margin-bottom:0">
+              <div class="fg"><label class="fl">Sender Name</label><input class="fi" id="n-sname" type="text" placeholder="Tanaka Hiroshi"></div>
+              <div class="fg"><label class="fl">Sender Phone</label><input class="fi" id="n-sphone" type="tel" placeholder="+65 9xxx xxxx"></div>
+            </div>
+            <div class="fg"><label class="fl">Origin / Sender Address</label><input class="fi" id="n-saddr" type="text" placeholder="Street, City, Country"></div>
+            <div style="height:1px;background:var(--border);margin:.5rem 0 1rem"></div>
+            <div class="fr">
+              <div class="fg"><label class="fl">Recipient Name</label><input class="fi" id="n-rname" type="text" placeholder="Kim Ji-won"></div>
+              <div class="fg"><label class="fl">Recipient Phone</label><input class="fi" id="n-rphone" type="tel" placeholder="+82 10-xxxx-xxxx"></div>
+            </div>
+            <div class="fg"><label class="fl">Destination / Delivery Address</label><input class="fi" id="n-raddr" type="text" placeholder="Street, City, Country"></div>
+            <div style="height:1px;background:var(--border);margin:.5rem 0 1rem"></div>
+            <div class="fr">
+              <div class="fg">
+                <label class="fl">Service Type</label>
+                <select class="fs" id="n-svc">
+                  <option>⚡ Express Courier (1–2 Days)</option>
+                  <option>📦 Standard Parcel (3–5 Days)</option>
+                  <option>🐢 Economy (7–14 Days)</option>
+                  <option>✈️ Air Freight</option>
+                  <option>🚢 Sea Freight</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl">Weight (kg)</label><input class="fi" id="n-wt" type="number" placeholder="1.5" min="0.1" step="0.1"></div>
+            </div>
+            <div class="fg"><label class="fl">Contents / Description</label><input class="fi" id="n-desc" type="text" placeholder="Electronics, clothing, documents..."></div>
+            <div class="fg"><label class="fl">Special Instructions</label><textarea class="ft" id="n-notes" placeholder="Fragile, keep dry, signature required..."></textarea></div>
+            <button class="btn btn-cyan btn-w" onclick="adminCreateShipment()">🚀 Generate Tracking Number & Create</button>
+            <div class="aok" id="n-ok"></div>
+            <div class="aerr" id="n-err"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- UPDATE STATUS -->
+      <div class="admin-panel" id="ap-update">
+        <div class="panel-title">Update Shipment Status</div>
+        <div class="panel-sub">Search a tracking number and set its status manually.</div>
+        <div style="max-width:700px">
+
+          <!-- Search -->
+          <div style="background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem">
+            <label class="fl">Tracking Number</label>
+            <div class="trow">
+              <input class="fi tinput" id="upd-tn" type="text" placeholder="DWL-2026-SG-00483" onkeydown="if(event.key==='Enter')loadShipForUpdate()">
+              <button class="btn btn-blue" onclick="loadShipForUpdate()">Load</button>
+            </div>
+            <div class="aerr" id="upd-err"></div>
+          </div>
+
+          <!-- Control Panel (shown after loading a shipment) -->
+          <div id="upd-panel" style="display:none">
+
+            <!-- Info bar -->
+            <div style="background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted)" id="upd-tn-display"></div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;margin-top:2px" id="upd-summary"></div>
+                <div style="font-size:.82rem;color:var(--muted);margin-top:2px" id="upd-route"></div>
+              </div>
+              <div class="rbadge" id="upd-badge"><div class="rdot"></div><span id="upd-badge-txt"></span></div>
+            </div>
+
+            <!-- Progress visual -->
+            <div style="background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1rem">
+              <div class="prog-wrap"><div class="prog-bar" id="upd-prog" style="width:0%"></div></div>
+              <div class="prog-label" id="upd-prog-label"></div>
+              <div class="steps-row">
+                <div class="step-item" id="us0"><div class="step-icon">📋</div><div class="step-lbl">Booked</div></div>
+                <div class="step-item" id="us1"><div class="step-icon">📦</div><div class="step-lbl">Picked Up</div></div>
+                <div class="step-item" id="us2"><div class="step-icon">✈️</div><div class="step-lbl">In Transit</div></div>
+                <div class="step-item" id="us3"><div class="step-icon">🚚</div><div class="step-lbl">Out for Delivery</div></div>
+                <div class="step-item" id="us4"><div class="step-icon">🏠</div><div class="step-lbl">Arrived / Delivered</div></div>
+              </div>
+            </div>
+
+            <!-- STATUS BUTTONS -->
+            <div style="background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem">
+              <div class="ctl-label">Set Package Status</div>
+              <div class="status-grid">
+                <button class="sbtn" id="sbtn0" onclick="setStatus(0)">
+                  <div class="sbtn-icon">📋</div>
+                  <div class="sbtn-lbl">Booking<br>Confirmed</div>
+                </button>
+                <button class="sbtn" id="sbtn1" onclick="setStatus(1)">
+                  <div class="sbtn-icon">📦</div>
+                  <div class="sbtn-lbl">Picked Up</div>
+                </button>
+                <button class="sbtn" id="sbtn2" onclick="setStatus(2)">
+                  <div class="sbtn-icon">✈️</div>
+                  <div class="sbtn-lbl">In Transit</div>
+                </button>
+                <button class="sbtn" id="sbtn3" onclick="setStatus(3)">
+                  <div class="sbtn-icon">🚚</div>
+                  <div class="sbtn-lbl">Out for<br>Delivery</div>
+                </button>
+                <button class="sbtn" id="sbtn4" onclick="setStatus(4)">
+                  <div class="sbtn-icon">🏠</div>
+                  <div class="sbtn-lbl">Arrived at<br>Destination</div>
+                </button>
+              </div>
+              <div style="text-align:center;margin-top:.5rem">
+                <button class="btn btn-ghost" style="font-size:.78rem" onclick="resetStatus()">↺ Reset to Booking Confirmed</button>
+              </div>
+              <div class="aok" id="upd-ok"></div>
+            </div>
+
+            <!-- Event log -->
+            <div style="background:var(--deep);border:1px solid var(--border);border-radius:12px;padding:1.25rem">
+              <div class="ctl-label">Tracking Timeline</div>
+              <div class="tl" id="upd-timeline"></div>
+            </div>
+
+          </div><!-- /upd-panel -->
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </div><!-- /admin-body -->
+</div><!-- /pg-admin -->
+
+
+<!-- ══ OVERLAY: Track result delivered banner ══ -->
+<div class="overlay" id="m-delivered" style="z-index:500">
+  <div class="modal" style="max-width:400px;text-align:center">
+    <div style="font-size:3rem;margin-bottom:1rem">🎉</div>
+    <div style="font-family:'Space Grotesk',sans-serif;font-size:1.2rem;font-weight:700;color:var(--success);margin-bottom:.5rem">Package Delivered!</div>
+    <p style="font-size:.875rem;color:var(--muted);margin-bottom:1.5rem">Your shipment has arrived safely at its destination. Thank you for choosing DeepWave Logistics!</p>
+    <button class="btn btn-blue btn-w" onclick="closeModal('m-delivered')">Close</button>
+  </div>
+</div>
+
+
+<script>
+// ══════════════════════════════════════════
+//  ADMIN CREDENTIALS (change these!)
+// ══════════════════════════════════════════
+var ADMIN_USER = 'deepwave';
+var ADMIN_PASS = 'DWL@2026';
+var adminLoggedIn = false;
+
+// ══════════════════════════════════════════
+//  SHIPMENT DATABASE (in-memory)
+// ══════════════════════════════════════════
+var STAGES = [
+  {pct:0,   label:'Booking Confirmed',   icon:'📋', statusKey:'pending',   statusText:'Booking Confirmed',
+   evt:'Shipment booked — awaiting pickup',           badgeClass:'s-pending'},
+  {pct:25,  label:'Picked Up',           icon:'📦', statusKey:'pending',   statusText:'Picked Up',
+   evt:'Package picked up by DeepWave courier',       badgeClass:'s-pending'},
+  {pct:50,  label:'In Transit',          icon:'✈️', statusKey:'transit',   statusText:'In Transit',
+   evt:'Package is in transit to destination hub',    badgeClass:'s-transit'},
+  {pct:75,  label:'Out for Delivery',    icon:'🚚', statusKey:'transit',   statusText:'Out for Delivery',
+   evt:'Package is out for delivery',                 badgeClass:'s-transit'},
+  {pct:100, label:'Arrived / Delivered', icon:'🏠', statusKey:'delivered', statusText:'Arrived at Destination',
+   evt:'Package arrived at destination — delivered to recipient', badgeClass:'s-delivered'}
+];
+
+var SHIPS = {
+  'DWL-2026-SG-00483':{
+    tn:'DWL-2026-SG-00483', senderName:'Tanaka Hiroshi', recipientName:'Kim Ji-won',
+    origin:'Singapore', dest:'Tokyo, Japan', service:'Express Air',
+    bookedAt:'Jun 19, 2026', eta:'Jun 22, 2026', stage:2,
+    events:[
+      {time:'Jun 20, 2026 · 08:12 SGT', event:'Package is in transit to destination hub', loc:'Singapore Changi Airport', s:'active'},
+      {time:'Jun 20, 2026 · 05:44 SGT', event:'Customs clearance completed', loc:'Singapore Customs', s:'done'},
+      {time:'Jun 19, 2026 · 14:15 SGT', event:'Shipment booked — awaiting pickup', loc:'DeepWave Online Booking', s:'done'}
+    ]
+  },
+  'DWL-2026-KR-01192':{
+    tn:'DWL-2026-KR-01192', senderName:'Park Joon-ho', recipientName:'Siti Rahmah',
+    origin:'Seoul, South Korea', dest:'Kuala Lumpur, Malaysia', service:'Standard Parcel',
+    bookedAt:'Jun 15, 2026', eta:'Jun 18, 2026', stage:4,
+    events:[
+      {time:'Jun 18, 2026 · 13:02 MYT', event:'Package arrived at destination — delivered to recipient', loc:'Jalan Ampang, Kuala Lumpur', s:'done'},
+      {time:'Jun 18, 2026 · 09:15 MYT', event:'Package is out for delivery', loc:'DeepWave KL Distribution Centre', s:'done'},
+      {time:'Jun 17, 2026 · 22:45 MYT', event:'Package is in transit to destination hub', loc:'KLIA Cargo Terminal', s:'done'},
+      {time:'Jun 15, 2026 · 16:30 KST', event:'Shipment booked — awaiting pickup', loc:'DeepWave Seoul Hub', s:'done'}
+    ]
+  },
+  'DWL-2026-CN-00871':{
+    tn:'DWL-2026-CN-00871', senderName:'Wang Wei', recipientName:'Maria Santos',
+    origin:'Shanghai, China', dest:'Manila, Philippines', service:'Sea Freight (LCL)',
+    bookedAt:'Jun 20, 2026', eta:'Jun 27, 2026', stage:0,
+    events:[
+      {time:'Jun 20, 2026 · 10:00 CST', event:'Shipment booked — awaiting pickup', loc:'DeepWave Shanghai Office', s:'active'}
+    ]
+  }
+};
+
+var CURRENT_UPDATE_TN = null;
+
+// ══ UTILS ══
+function g(id){ return document.getElementById(id); }
+function v(id){ var el=g(id); return el?el.value.trim():''; }
+function setText(id,t){ var el=g(id); if(el) el.textContent=t; }
+function showEl(id){ var el=g(id); if(el) el.style.display=''; }
+function hideEl(id){ var el=g(id); if(el) el.style.display='none'; }
+function showErr(id,msg){ var el=g(id); if(el){el.textContent=msg;el.style.display='block';} }
+function showOk(id,msg){ var el=g(id); if(el){el.textContent=msg;el.style.display='block';} }
+function hideAlert(id){ var el=g(id); if(el) el.style.display='none'; }
+
+function genTN(){
+  var codes=['SG','JP','KR','CN','MY','TH','VN','ID','PH','IN','HK','TW'];
+  return 'DWL-2026-'+codes[Math.floor(Math.random()*codes.length)]+'-'+String(Math.floor(Math.random()*90000)+10000);
+}
+function nowStr(){
+  return new Date().toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric'});
+}
+function nowTimeStr(){
+  return nowStr()+' · '+new Date().toLocaleTimeString('en-SG',{hour:'2-digit',minute:'2-digit'})+' SGT';
+}
+
+// ══ PAGE SWITCHER ══
+function showPage(name){
+  var pages=document.querySelectorAll('.pg');
+  for(var i=0;i<pages.length;i++) pages[i].style.display='none';
+  var pg=g('pg-'+name);
+  if(pg) pg.style.display='block';
+  window.scrollTo(0,0);
+}
+
+function closeModal(id){
+  var el=g(id);
+  if(el) el.classList.remove('open');
+  document.body.style.overflow='';
+}
+function openModal(id){
+  var el=g(id);
+  if(el) el.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+// ══ ADMIN AUTH ══
+function doAdminLogin(){
+  hideAlert('adm-err');
+  var u=v('adm-user'), p=g('adm-pwd').value;
+  if(!u||!p) return showErr('adm-err','⚠️ Please enter username and password.');
+  if(u!==ADMIN_USER||p!==ADMIN_PASS) return showErr('adm-err','⚠️ Incorrect credentials. Please try again.');
+  adminLoggedIn=true;
+  refreshAdminData();
+  showPage('admin');
+  adminPanel('overview');
+}
+
+function doAdminLogout(){
+  adminLoggedIn=false;
+  showPage('admin-login');
+}
+
+// ══ ADMIN PANELS ══
+function adminPanel(name){
+  var panels=['overview','shipments','new','update'];
+  for(var i=0;i<panels.length;i++){
+    var p=g('ap-'+panels[i]); if(p) p.className='admin-panel';
+    var s=g('sb-'+panels[i]); if(s) s.className='sidebar-item';
+  }
+  var ap=g('ap-'+name); if(ap) ap.className='admin-panel on';
+  var sb=g('sb-'+name); if(sb) sb.className='sidebar-item on';
+  if(name==='overview'||name==='shipments') refreshAdminData();
+}
+
+function refreshAdminData(){
+  var all=Object.values(SHIPS);
+  var transit=all.filter(function(s){return s.stage===2||s.stage===3;}).length;
+  var outfor=all.filter(function(s){return s.stage===3;}).length;
+  var delivered=all.filter(function(s){return s.stage===4;}).length;
+  setText('ac-total',all.length);
+  setText('ac-transit',transit);
+  setText('ac-out',outfor);
+  setText('ac-del',delivered);
+  var html=buildAdminTable(all);
+  var ov=g('tbl-overview'); if(ov) ov.innerHTML=html;
+  var av=g('tbl-all'); if(av) av.innerHTML=html;
+}
+
+function buildAdminTable(ships){
+  if(!ships.length) return '<table><tr class="empty-row"><td colspan="7">No shipments yet.</td></tr></table>';
+  var rows=ships.map(function(s){
+    var st=STAGES[s.stage];
+    var bcls=s.stage===4?'b-delivered':s.stage===3?'b-outfor':s.stage===2?'b-transit':s.stage===1?'b-transit':'b-pending';
+    return '<tr>'
+      +'<td class="tn-code">'+s.tn+'</td>'
+      +'<td>'+s.senderName+'</td>'
+      +'<td>'+s.recipientName+'</td>'
+      +'<td>'+s.origin+' → '+s.dest+'</td>'
+      +'<td><span class="bdg '+bcls+'">'+st.icon+' '+st.statusText+'</span></td>'
+      +'<td style="font-size:.8rem;color:var(--muted)">'+s.eta+'</td>'
+      +'<td><button class="btn btn-ghost" style="font-size:.72rem;padding:.3rem .7rem" onclick="quickUpdate(\''+s.tn+'\')">✏️ Update</button></td>'
+      +'</tr>';
+  }).join('');
+  return '<table><thead><tr><th>Tracking No.</th><th>Sender</th><th>Recipient</th><th>Route</th><th>Status</th><th>ETA</th><th></th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+
+function quickUpdate(tn){
+  adminPanel('update');
+  g('upd-tn').value=tn;
+  loadShipForUpdate();
+}
+
+// ══ ADMIN CREATE SHIPMENT ══
+function adminCreateShipment(){
+  hideAlert('n-ok'); hideAlert('n-err');
+  var sname=v('n-sname'), saddr=v('n-saddr'), rname=v('n-rname'), raddr=v('n-raddr');
+  if(!sname) return showErr('n-err','⚠️ Sender name is required.');
+  if(!saddr) return showErr('n-err','⚠️ Origin / sender address is required.');
+  if(!rname) return showErr('n-err','⚠️ Recipient name is required.');
+  if(!raddr) return showErr('n-err','⚠️ Destination / delivery address is required.');
+  var svc=g('n-svc').options[g('n-svc').selectedIndex].text;
+  var etaDays=svc.indexOf('1–2')>-1?2:svc.indexOf('3–5')>-1?5:svc.indexOf('7–14')>-1?10:svc.indexOf('Air')>-1?3:14;
+  var etaDate=new Date(); etaDate.setDate(etaDate.getDate()+etaDays);
+  var etaStr=etaDate.toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric'});
+  var tn=genTN();
+  SHIPS[tn]={
+    tn:tn, senderName:sname, recipientName:rname,
+    origin:saddr, dest:raddr, service:svc,
+    bookedAt:nowStr(), eta:etaStr, stage:0,
+    events:[{time:nowTimeStr(), event:'Shipment booked — awaiting pickup', loc:'DeepWave Admin Portal', s:'active'}]
+  };
+  showOk('n-ok','✅ Shipment created!  Tracking number: '+tn);
+  // Clear fields
+  ['n-sname','n-sphone','n-saddr','n-rname','n-rphone','n-raddr','n-wt','n-desc','n-notes'].forEach(function(id){
+    var el=g(id); if(el) el.value='';
+  });
+  refreshAdminData();
+}
+
+// ══ LOAD SHIPMENT FOR UPDATE ══
+function loadShipForUpdate(){
+  var tn=v('upd-tn').toUpperCase();
+  hideAlert('upd-err');
+  hideEl('upd-panel');
+  if(!tn) return showErr('upd-err','⚠️ Please enter a tracking number.');
+  var s=SHIPS[tn];
+  if(!s) return showErr('upd-err','⚠️ Tracking number not found: '+tn);
+  CURRENT_UPDATE_TN=tn;
+  renderUpdatePanel(s);
+  showEl('upd-panel');
+}
+
+function renderUpdatePanel(s){
+  setText('upd-tn-display', s.tn);
+  setText('upd-summary', s.senderName+' → '+s.recipientName);
+  setText('upd-route', s.origin+' → '+s.dest+' · '+s.service+' · ETA: '+s.eta);
+  applyStageVisuals(s.stage, 'upd-badge', 'upd-prog', 'upd-prog-label', 'us');
+  renderTimeline('upd-timeline', s.events);
+  // highlight active button
+  for(var i=0;i<5;i++){
+    var btn=g('sbtn'+i);
+    if(btn) btn.className = i===s.stage ? 'sbtn on' : 'sbtn';
+  }
+}
+
+// ══ SET STATUS (admin manually) ══
+function setStatus(stageIdx){
+  if(!CURRENT_UPDATE_TN) return;
+  var s=SHIPS[CURRENT_UPDATE_TN];
+  if(!s) return;
+  var stage=STAGES[stageIdx];
+  var loc = stageIdx>=3 ? s.dest : stageIdx>=2 ? 'En Route — '+s.origin+' to '+s.dest : s.origin;
+
+  // Mark all existing events done, prepend new one
+  for(var i=0;i<s.events.length;i++) s.events[i].s='done';
+  s.events.unshift({time:nowTimeStr(), event:stage.evt, loc:loc, s: stageIdx===4?'done':'active'});
+  s.stage=stageIdx;
+  if(stageIdx===4) s.eta=nowStr();
+
+  renderUpdatePanel(s);
+  hideAlert('upd-ok');
+  showOk('upd-ok','✅ Status updated to "'+stage.statusText+'" — customers can now track this change.');
+  setTimeout(function(){ hideAlert('upd-ok'); },4000);
+  refreshAdminData();
+}
+
+function resetStatus(){
+  if(!CURRENT_UPDATE_TN) return;
+  var s=SHIPS[CURRENT_UPDATE_TN];
+  if(!s) return;
+  s.stage=0;
+  s.events=[{time:nowTimeStr(), event:'Shipment booked — awaiting pickup', loc:'DeepWave Admin Portal', s:'active'}];
+  renderUpdatePanel(s);
+  hideAlert('upd-ok');
+  showOk('upd-ok','↺ Status reset to "Booking Confirmed".');
+  setTimeout(function(){ hideAlert('upd-ok'); },3000);
+  refreshAdminData();
+}
+
+// ══ APPLY STAGE VISUALS ══
+function applyStageVisuals(stageIdx, badgeId, progId, progLblId, stepPrefix){
+  var stage=STAGES[stageIdx];
+  var badge=g(badgeId);
+  if(badge){
+    badge.className='rbadge '+stage.badgeClass;
+    var dot=badge.querySelector('.rdot');
+    if(dot) dot.style.background=(stageIdx===4?'var(--success)':stageIdx>=2?'var(--crest)':'var(--warning)');
+  }
+  var pb=g(progId); if(pb) pb.style.width=stage.pct+'%';
+  var pl=g(progLblId); if(pl) pl.textContent=stage.icon+' '+stage.label;
+  var badge2=g(badgeId);
+  if(badge2) badge2.className='rbadge '+stage.badgeClass;
+  var stxt=badge2?badge2.querySelector('span'):null;
+  if(stxt) stxt.textContent=stage.statusText;
+  for(var i=0;i<5;i++){
+    var el=g(stepPrefix+i);
+    if(!el) continue;
+    el.className = i<stageIdx?'step-item done':i===stageIdx?'step-item active':'step-item';
+  }
+}
+
+function renderTimeline(containerId, events){
+  var c=g(containerId); if(!c) return;
+  if(!events||!events.length){ c.innerHTML='<p style="color:var(--muted);font-size:.85rem">No events yet.</p>'; return; }
+  var html='';
+  for(var i=0;i<events.length;i++){
+    var e=events[i];
+    html+='<div class="tlrow"><div class="tldot '+(e.s||'')+'"></div>'
+      +'<div class="tltime">'+e.time+'</div>'
+      +'<div class="tlevt">'+e.event+'</div>'
+      +'<div class="tlloc">📍 '+e.loc+'</div></div>';
+  }
+  c.innerHTML=html;
+}
+
+// ══ PUBLIC TRACKING ══
+function doTrack(){
+  var val=g('track-in').value.trim().toUpperCase();
+  g('t-err').style.display='none';
+  g('tresult').style.display='none';
+  if(!val||val.indexOf('DWL-')!==0){
+    showErr('t-err','⚠️ Please enter a valid tracking number (e.g. DWL-2026-SG-00483)');
+    g('t-err').style.display='block';
+    return;
+  }
+  g('t-spin').style.display='block';
+  setTimeout(function(){
+    g('t-spin').style.display='none';
+    var s=SHIPS[val];
+    if(!s){
+      g('t-err').textContent='⚠️ No shipment found for "'+val+'". Please check and try again.';
+      g('t-err').style.display='block';
+      return;
+    }
+    var stage=STAGES[s.stage];
+    setText('r-tn', s.tn);
+    setText('r-sum', 'Package: '+s.senderName+' → '+s.recipientName);
+    setText('r-org', s.origin);
+    setText('r-dst', s.dest);
+    setText('r-eta', s.eta);
+    setText('r-svc', s.service);
+
+    // Badge
+    var badge=g('r-badge');
+    badge.className='rbadge '+stage.badgeClass;
+    badge.querySelector('.rdot').style.background=(s.stage===4?'var(--success)':s.stage>=2?'var(--crest)':'var(--warning)');
+    setText('r-stxt', stage.statusText);
+
+    // Progress
+    var pb=g('r-prog'); if(pb) pb.style.width=stage.pct+'%';
+    setText('r-prog-label', stage.icon+' '+stage.label);
+
+    // Steps
+    for(var i=0;i<5;i++){
+      var el=g('rs'+i);
+      if(!el) continue;
+      el.className = i<s.stage?'step-item done':i===s.stage?'step-item active':'step-item';
+    }
+
+    // Timeline
+    renderTimeline('r-tl', s.events);
+
+    g('tresult').style.display='block';
+    g('tresult').scrollIntoView({behavior:'smooth',block:'start'});
+
+    // Pop delivered modal if delivered
+    if(s.stage===4) setTimeout(function(){ openModal('m-delivered'); },600);
+  }, 700);
+}
+
+// ══ ADMIN ACCESS — click the ⚙ in the footer 3 times ══
+var ADMIN_CLICKS = 0;
+var ADMIN_CLICK_TIMER = null;
+
+function adminClickCount(){
+  ADMIN_CLICKS++;
+  clearTimeout(ADMIN_CLICK_TIMER);
+  // highlight the gear briefly
+  var t = g('admin-trigger');
+  if(t) t.style.color = 'rgba(0,229,255,0.6)';
+  if(ADMIN_CLICKS >= 3){
+    ADMIN_CLICKS = 0;
+    if(t) t.style.color = 'rgba(100,181,246,0.25)';
+    openAdminLogin();
+    return;
+  }
+  // reset counter if no click within 2s
+  ADMIN_CLICK_TIMER = setTimeout(function(){
+    ADMIN_CLICKS = 0;
+    if(t) t.style.color = 'rgba(100,181,246,0.25)';
+  }, 2000);
+}
+
+function openAdminLogin(){
+  if(adminLoggedIn){
+    showPage('admin');
+    adminPanel('overview');
+  } else {
+    showPage('admin-login');
+  }
+}
+
+// ══ INIT ══
+(function(){
+  showPage('home');
+})();
+</script>
+</body>
+</html>
